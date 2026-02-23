@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>С 23 февраля 💙</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 20px;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 32px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.question {
+    font-size: 22px;
+    margin: 20px 0;
+    min-height: 60px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background-color: #00d4ff;
+    color: black;
+}
+
+.no {
+    background-color: #ff4b5c;
+    color: white;
+    position: relative;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+.medal {
+    font-size: 90px;
+    animation: drop 1s ease forwards;
+}
+
+@keyframes drop {
+    0% {transform: translateY(-200px); opacity:0;}
+    100% {transform: translateY(0); opacity:1;}
+}
+
+.confetti {
+    position: absolute;
+    font-size: 20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    from {transform: translateY(-10vh);}
+    to {transform: translateY(110vh);}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎖 Лев мой, с 23 февраля 💙</h1>
+    <div class="question" id="question">Готов пройти проверку на статус легенды?</div>
+    <button class="yes" onclick="nextQuestion()">Да 😎</button>
+    <button class="no" onmouseover="moveButton(this)">Нет 🙈</button>
+</div>
+
+<script>
+const questions = [
+"Если я скажу, что ты лучший, ты будешь скромничать или соглашаться? 😌",
+"Ты вообще в курсе, что сегодня твой официальный день привлекательности? 🎖",
+"Ты готов официально принять титул «Лев года» и получить медаль за харизму сейчас или позже? 🏆🫡"
+];
+
+let current = -1;
+
+function nextQuestion() {
+    current++;
+    if(current < questions.length) {
+        document.getElementById("question").innerText = questions[current];
+
+        if(current === 2){
+            showMedal();
+        }
+
+    } else {
+        document.querySelector(".container").innerHTML = `
+            <h1>💙 С 23 февраля, Лев мой! 💙</h1>
+            <p style="font-size:22px;">
+            Титул официально подтверждён.<br><br>
+            Ты официально награждён<br>
+            за харизму и опасную привлекательность 😌<br><br>
+            Главный приз активирован 🎉
+            </p>
+        `;
+        startConfetti();
+    }
+}
+
+function moveButton(btn) {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    btn.style.position = "absolute";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+function showMedal(){
+    const medal = document.createElement("div");
+    medal.classList.add("medal");
+    medal.innerText = "🏅";
+    document.querySelector(".container").appendChild(medal);
+    playSound();
+}
+
+function playSound(){
+    const audio = new Audio("https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3");
+    audio.play();
+}
+
+function startConfetti() {
+    const symbols = ["🎉","🎊","✨","🥳"];
+    setInterval(() => {
+        const conf = document.createElement("div");
+        conf.classList.add("confetti");
+        conf.innerText = symbols[Math.floor(Math.random()*symbols.length)];
+        conf.style.left = Math.random() * window.innerWidth + "px";
+        conf.style.animationDuration = (3 + Math.random()*3) + "s";
+        conf.style.fontSize = (15 + Math.random()*25) + "px";
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 6000);
+    }, 200);
+}
+</script>
+
+</body>
+</html>
